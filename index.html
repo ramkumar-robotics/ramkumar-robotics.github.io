@@ -257,7 +257,7 @@ $('#sOn').addEventListener('click',()=>{setSound(true);$('#sOn').classList.add('
 $('#sOff').addEventListener('click',()=>{setSound(false);$('#sOff').classList.add('on');$('#sOn').classList.remove('on')});
 function start(){started=true;audio();setSound(sound);$('#boot').classList.add('gone');window.RAM.intro&&window.RAM.intro();const k=location.hash.slice(1);setTimeout(()=>go(P[k]?k:''),50)}
 $('#enter').addEventListener('click',start);
-if(innerWidth<600)lofi(true);
+
 setTimeout(()=>{if(!window.RAM.ready)window.RAM.fail('the 3D files took too long to load')},25000);
 
 /* ---------- Ram's PA (profile answers; full AI version on Claude) ---------- */

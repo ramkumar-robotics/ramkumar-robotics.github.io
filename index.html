@@ -32,7 +32,7 @@ button{cursor:pointer}
 <style>
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#000a 100%);z-index:1}
-.grain{position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(3) infinite}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes gr{33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}}
 #tip{position:fixed;pointer-events:none;background:#000c;color:var(--yel);font:20px VT323,monospace;padding:4px 10px;border-radius:6px;opacity:0;transition:opacity .15s;z-index:6}
 </style>
@@ -288,17 +288,21 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 {
 const R=window.RAM;R.progress(15);
+/* performance: lighter settings on weaker devices, and auto-downgrade if frames are slow */
+const LOW=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||8)<=4||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;
+let Q=LOW?.7:1,slowN=0,fN=0,fAcc=0,fCount=0;
 const canvas=document.getElementById('gl'),tip=document.getElementById('tip');
 let renderer;
 let why='';canvas.addEventListener('webglcontextcreationerror',e=>{why=e.statusMessage||''},false);
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:devicePixelRatio<1.5,powerPreference:'default',failIfMajorPerformanceCaveat:false})}catch(e){R.fail('could not create 3D context '+why);throw e}
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!LOW&&devicePixelRatio<1.5,powerPreference:'default',failIfMajorPerformanceCaveat:false})}catch(e){R.fail('could not create 3D context '+why);throw e}
 let lost=false,losses=0,lostTimer=0;
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;losses++;clearTimeout(lostTimer);lostTimer=setTimeout(()=>{if(lost)R.fail('graphics stopped responding (lost '+losses+'x)')},4000)});
 canvas.addEventListener('webglcontextrestored',()=>{lost=false;if(losses<3)requestAnimationFrame(frame);else R.fail('graphics kept resetting')});
 renderer.setPixelRatio(1);
+try{const gl=renderer.getContext(),ex=gl.getExtension('WEBGL_debug_renderer_info'),gpu=ex?gl.getParameter(ex.UNMASKED_RENDERER_WEBGL):'';if(/SwiftShader|llvmpipe|Software|Basic Render/i.test(gpu)){Q=.5;window.__SW=1}}catch(e){}
 renderer.setSize(innerWidth,innerHeight,false);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.shadowMap.enabled=!LOW&&!window.__SW;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=THREE.PCFShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#05060f');
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.02,40);
 
@@ -382,7 +386,7 @@ cyl(.014,.014,.02,mat.alu,[.12,.35,.03],[Math.PI/2,0,0],lamp);
 cyl(.008,.008,.3,mat.blackMetal,[.24,.4,.05],[0,0,-1.2],lamp);
 const shade=lathe([[.002,0],[.03,.0],[.05,-.03],[.075,-.1],[.076,-.11]],mat.shade,[.38,.48,.08],lamp);shade.rotation.set(0,0,.55);
 const bulb=new THREE.Mesh(new THREE.SphereGeometry(.022,24,16),new THREE.MeshBasicMaterial({color:'#fff2d0'}));bulb.position.set(.4,.43,.08);lamp.add(bulb);
-const spot=new THREE.SpotLight('#ffb36b',4.5,4,.85,.75,2);spot.position.set(-.18,DY+.43,-.18);spot.target.position.set(-.25,DY,.12);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.bias=-.0004;spot.shadow.radius=6;scene.add(spot,spot.target);
+const spot=new THREE.SpotLight('#ffb36b',4.5,4,.85,.75,2);spot.position.set(-.18,DY+.43,-.18);spot.target.position.set(-.25,DY,.12);spot.castShadow=true;spot.shadow.mapSize.set(LOW?512:1024,LOW?512:1024);spot.shadow.bias=-.0004;spot.shadow.radius=6;scene.add(spot,spot.target);
 const lampFill=new THREE.PointLight('#ffb36b',.8,3,2);lampFill.position.set(-.2,DY+.5,0);scene.add(lampFill);
 
 /* ---------- notepad (work) ---------- */
@@ -456,7 +460,7 @@ const pos=SHOT[''][0].clone(),tgt=SHOT[''][1].clone();let fp=pos.clone(),ft=tgt.
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 R.fly=k=>{const s=SHOT[k||''];fp=pos.clone();ft=tgt.clone();foff=off;tp=s[0].clone();tt=s[1].clone();toff=k?(innerWidth>760?.2:.0):0;t0=performance.now()};
 R.intro=()=>{pos.copy(SHOT.about[0]);tgt.copy(SHOT.about[1]);off=0;dur=2200;setTimeout(()=>dur=1300,2300)};
-function size(){const W=innerWidth,H=innerHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.fov=W/H<1?62:42;camera.updateProjectionMatrix()}
+function size(){const W=innerWidth,H=innerHeight;renderer.setPixelRatio(Math.min(Q,Math.sqrt(1.4e6/(W*H))));renderer.setSize(W,H,false);camera.aspect=W/H;camera.fov=W/H<1?62:42;camera.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 
 /* ---------- picking ---------- */
@@ -469,7 +473,7 @@ canvas.addEventListener('click',e=>{const o=pickAt(e);if(o)R.go(o.userData.k);el
 /* ---------- loop ---------- */
 const clock=new THREE.Clock();let blinkT=0,cur=true;
 let lastF=0;
-function frame(){if(lost)return;requestAnimationFrame(frame);if(document.hidden||performance.now()-lastF<30)return;lastF=performance.now();try{const now=performance.now(),dt=clock.getDelta(),t=clock.elapsedTime;
+function frame(){if(lost)return;requestAnimationFrame(frame);if(document.hidden||performance.now()-lastF<30)return;if(document.body.classList.contains('lofi')||!document.getElementById('boot').classList.contains('gone')){clock.getDelta();return}lastF=performance.now();try{const now=performance.now(),dt=clock.getDelta(),t=clock.elapsedTime;
  const e=ease(Math.min(1,(now-t0)/dur));pos.lerpVectors(fp,tp,e);tgt.lerpVectors(ft,tt,e);off=foff+(toff-foff)*e;
  const home=!R.sec();camera.position.set(pos.x+(home?mx*.12:0),pos.y-(home?my*.06:0),pos.z);camera.lookAt(tgt);
  const W=innerWidth,H=innerHeight;if(off>0.001)camera.setViewOffset(W,H,W*off,0,W,H);else camera.clearViewOffset();
@@ -477,7 +481,9 @@ function frame(){if(lost)return;requestAnimationFrame(frame);if(document.hidden|
  j1.rotation.y=Math.sin(t*.4)*.6;j2.rotation.z=.5+Math.sin(t*.7)*.15;j3.rotation.z=1.1+Math.sin(t*.9+1)*.2;
  if(now-blinkT>550){blinkT=now;cur=!cur;screenDraw(scrT.userData.ctx,1024,600,cur);scrT.needsUpdate=true}
  spot.intensity=4.5+Math.sin(t*13)*.05;
- renderer.render(scene,camera)}catch(err){console.error(err)}}
+ if(renderer.shadowMap.enabled&&fN++%4===0)renderer.shadowMap.needsUpdate=true;
+ renderer.render(scene,camera);
+ if(dt<.5){fAcc+=dt;fCount++}if(fCount>=40){const avg=fAcc/fCount;fAcc=0;fCount=0;if(avg>.06){if(renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}else if(Q>.5){Q*=.75;size()}else if(++slowN>=3)R.fail('this device is too slow for the 3D room')}}}catch(err){console.error(err)}}
 try{await Promise.race([renderer.compileAsync(scene,camera),new Promise(r=>setTimeout(r,8000))])}catch(e){}
 R.ready=true;R.progress(100);requestAnimationFrame(frame);
 }

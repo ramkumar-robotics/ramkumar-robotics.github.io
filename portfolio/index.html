@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ram Kumar · Robotics & AI Educator</title>
+<script>try{if(matchMedia("(max-width:700px)").matches&&!/desktop/.test(location.search))location.replace("mobile.html"+location.hash)}catch(e){}</script>
+<meta name="claude:search" content="A personal portfolio for a robotics and AI educator in Dubai. The home screen is a dim night-time robotics lab with an avatar, a typing speech bubble and a chat box where visitors ask a built-in assistant about him, with suggestion chips and a certifications pop-up. A second view holds a full experience page with counters, a glowing career timeline, a Projects page of maker projects with animated previews, lab work, toolkit and certifications. Also an AI portfolio, chat-first CV or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE premium, calm, night-time; a portfolio you can talk to
+   IDEA the robotics lab after hours: Ram sits in it and answers questions himself
+   PICTURE a soft, dimmed illustrated lab (city window, whiteboard of Code-Build-Test-Compete, shelves of trophies, glowing monitor) behind an avatar and a speech bubble
+   COLOUR ink navy #020617 ground, electric blue #3b6cff to violet #9b5cff gradient, warm lamp amber in the scene only
+   TYPE Space Grotesk for display, Inter for text, JetBrains Mono for small labels
+   LAYOUT home: one screen, pills top-left, links top-right, avatar centre, chat bar bottom; experience: single column up to 960px */
+:root{--bg:#020617;--ink:#e8ecff;--soft:#9aa3c7;--dim:#6b7398;--blue:#3b6cff;--vio:#9b5cff;--line:#1a2147;--card:#0a1030}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.grad{background:linear-gradient(90deg,var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<style>
+#home{position:fixed;inset:0;overflow:hidden}
+body.exp #home{display:none}
+.scene{position:absolute;inset:-30px;transform:translateZ(0);contain:strict}
+.scene svg{width:100%;height:100%;display:block;filter:blur(1.6px) saturate(1.1)}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(2,6,23,.15),rgba(2,6,23,.75) 75%),linear-gradient(transparent 55%,rgba(2,6,23,.9));transition:background .6s}
+.asking .shade{background:rgba(2,6,23,.82)}
+@keyframes fl{0%,100%{opacity:1}48%{opacity:.85}50%{opacity:1}}
+</style>
+<section id="home">
+  <div class="scene" id="scene" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0b1440"/><stop offset="1" stop-color="#101a52"/></linearGradient>
+        <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#040820"/><stop offset="1" stop-color="#22205a"/></linearGradient>
+        <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#151a3e"/><stop offset="1" stop-color="#07091c"/></linearGradient>
+        <radialGradient id="warm"><stop offset="0" stop-color="#ffb35c" stop-opacity=".7"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cool"><stop offset="0" stop-color="#4d7dff" stop-opacity=".55"/><stop offset="1" stop-color="#4d7dff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="led" x1="0" x2="1"><stop offset="0" stop-color="#ffae4a" stop-opacity="0"/><stop offset=".5" stop-color="#ffae4a"/><stop offset="1" stop-color="#ffae4a" stop-opacity="0"/></linearGradient>
+        <g id="leafy"><path d="M0 0c-30-40-20-90 0-120 20 30 30 80 0 120z" fill="#163a2a"/><path d="M0 0c-60-20-90-60-90-90 40 0 80 40 90 90z" fill="#1c4a33"/><path d="M0 0c60-20 90-60 90-90-40 0-80 40-90 90z" fill="#174030"/></g>
+      </defs>
+      <rect width="1600" height="900" fill="url(#wall)"/>
+      <rect x="0" y="0" width="200" height="760" fill="url(#sky)"/>
+      <g id="cityL"></g>
+      <rect x="196" y="0" width="16" height="760" fill="#0a1238"/><rect x="60" y="0" width="10" height="760" fill="#0a1238"/>
+      <rect y="720" width="1600" height="180" fill="url(#floor)"/>
+      <!-- whiteboard -->
+      <rect x="380" y="110" width="330" height="270" rx="6" fill="#0f1426" stroke="#2a2f45" stroke-width="10"/>
+      <g font-family="Caveat, 'Segoe Print', cursive" font-size="44" fill="#d9dceb" opacity=".9"><text x="410" y="170">Code</text><text x="410" y="215">Build</text><text x="410" y="260">Test</text><text x="410" y="305">Compete</text><text x="410" y="350">Iterate</text></g>
+      <path d="M410 362h150" stroke="#d9dceb" stroke-width="3" opacity=".7"/>
+      <rect x="590" y="130" width="70" height="62" fill="#ffd34d" transform="rotate(-6 625 160)"/><rect x="610" y="220" width="70" height="62" fill="#ff7aa8" transform="rotate(5 645 250)"/><rect x="560" y="290" width="70" height="62" fill="#5fd3ff" transform="rotate(-4 595 320)"/><rect x="640" y="300" width="60" height="55" fill="#a6e36a" transform="rotate(7 670 327)"/>
+      <!-- floor lamp + plant left -->
+      <ellipse cx="320" cy="300" rx="230" ry="230" fill="url(#warm)"/>
+      <path d="M300 720V320" stroke="#1a1d2e" stroke-width="8"/><path d="M270 330l60-40 30 30-60 30z" fill="#2a2d40"/><ellipse cx="320" cy="320" rx="22" ry="10" fill="#fff1c8"/>
+      <g transform="translate(150 640) scale(1.4)"><use href="#leafy"/></g><path d="M110 640h90l-10 90h-70z" fill="#e9e4dc" opacity=".85"/>
+      <!-- right wall: frames, shelves -->
+      <rect x="1120" y="70" width="150" height="190" fill="#e8e6e0"/><rect x="1132" y="82" width="126" height="166" fill="#1d2a5c"/><path d="M1132 220l40-60 30 30 30-50 26 40v40h-126z" fill="#3a5bb8"/>
+      <rect x="1290" y="95" width="130" height="160" fill="#e8e6e0"/><rect x="1301" y="106" width="108" height="138" fill="#22306a"/><circle cx="1355" cy="170" r="30" fill="#ffd34d" opacity=".8"/>
+      <rect x="960" y="250" width="160" height="10" fill="#3a2a1e"/><rect x="960" y="260" width="160" height="4" fill="url(#led)"/>
+      <path d="M990 250v-50h30v50zM1040 250v-35h26v35z" fill="#d9a93a"/><path d="M980 200h50l-8 20h-34zM1036 215h34l-6 14h-22z" fill="#e8bd4a"/><rect x="1080" y="215" width="34" height="35" fill="#ff5a4d"/>
+      <!-- desk + monitor right -->
+      <ellipse cx="1300" cy="440" rx="320" ry="220" fill="url(#cool)"/>
+      <rect x="1160" y="300" width="300" height="180" rx="8" fill="#05070f" stroke="#1d2235" stroke-width="8"/>
+      <rect x="1172" y="312" width="276" height="156" fill="#081436"/>
+      <g stroke="#5c8dff" stroke-width="7" stroke-linecap="round" fill="none"><path d="M1270 440v-40l40-30 40 20"/><circle cx="1350" cy="390" r="6" fill="#5c8dff"/></g><rect x="1250" y="440" width="40" height="12" rx="3" fill="#5c8dff"/>
+      <path d="M1180 330h60M1180 345h40M1180 360h50" stroke="#2fd47a" stroke-width="4"/>
+      <rect x="1300" y="480" width="20" height="40" fill="#1d2235"/>
+      <rect x="1020" y="520" width="580" height="16" fill="#3a2a1e"/><rect x="1020" y="536" width="580" height="5" fill="url(#led)"/><rect x="1040" y="541" width="14" height="180" fill="#20160f"/><rect x="1560" y="541" width="14" height="180" fill="#20160f"/>
+      <rect x="1190" y="505" width="180" height="12" rx="3" fill="#2a2f45"/>
+      <g transform="translate(1500 520)"><use href="#leafy"/></g><path d="M1470 520h60l-6 0z" fill="#e9e4dc"/>
+      <!-- chair + rug -->
+      <ellipse cx="800" cy="840" rx="420" ry="60" fill="#1a2050"/>
+      <path d="M690 820l20-70h180l20 70" fill="none" stroke="#1d2235" stroke-width="10"/>
+      <!-- coffee table books + mug -->
+      <rect x="360" y="760" width="260" height="20" rx="10" fill="#2a1f18"/><rect x="390" y="735" width="110" height="14" fill="#3a4a8a"/><rect x="398" y="721" width="96" height="14" fill="#8a3a3a"/><path d="M540 712h40v48h-40z" fill="#d98a3a"/>
+    </svg>
+  </div>
+  <div class="shade"></div>
+
+  <style>
+  .bar{position:absolute;top:0;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:22px max(3vw,16px);z-index:3}
+  .pill{display:flex;align-items:center;gap:10px;background:rgba(10,16,48,.94);border:1px solid #232b5c;border-radius:999px;padding:9px 16px;font-size:13px;min-height:42px}
+  .pill .lab{color:var(--dim);letter-spacing:.14em;font-size:11px}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+  #now{font-weight:600;transition:opacity .3s}
+  #certBtn{cursor:pointer}
+  #certBtn:hover,#certBtn:focus-visible{border-color:#3b4aa0}
+  #certBtn .n{background:#1d2557;border-radius:999px;padding:1px 7px;font-size:11px;color:var(--soft)}
+  .links{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 22px}
+  .links a,.links button{background:none;border:0;padding:8px 0;text-decoration:none;color:#c9d0f0;letter-spacing:.12em;font-size:15px;text-transform:uppercase;font-family:"Space Grotesk",sans-serif}
+  .links a:hover,.links button:hover{color:#fff}
+  @media(max-width:700px){.pill .lab{display:none}.links{margin-left:0;width:100%;gap:4px 16px}.links a,.links button{font-size:13px}}
+  </style>
+  <div class="bar">
+    <div class="pill"><span class="dot"></span><span class="lab mono">CURRENTLY BUILDING</span><span style="color:var(--dim)">·</span><span id="now">Robotics teams at Fortes</span></div>
+    <button class="pill" id="certBtn" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/></svg> Certifications <span class="n">5</span> ▾</button>
+    <nav class="links"><button data-view="experience">▤ Experience</button><button data-view="projects">◧ Projects</button><a href="https://www.linkedin.com/in/ramkumar-robotics/" target="_blank" rel="noopener">LinkedIn ↗</a><button id="contactTop">✉ Contact</button></nav>
+  </div>
+
+  <style>
+  .stage{position:absolute;inset:0;z-index:2;pointer-events:none;--b:min(50vh,500px);--d:29vh}
+  .seat{position:absolute;left:50%;bottom:var(--d);transform:translateX(-50%);width:calc(var(--b)*1.05);height:var(--b);transition:opacity .5s,transform .6s}
+  .asking .seat{opacity:0;transform:translateX(-50%) translateY(24px)}
+  .halo{position:absolute;left:50%;top:-8%;width:130%;height:110%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(91,124,255,.22),transparent 62%)}
+  .chair{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:104%;height:66%}
+  .chair svg,.desk svg{width:100%;height:100%;display:block;overflow:visible}
+  #figImg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+  #figImg{object-fit:contain;object-position:50% 100%;filter:brightness(.9);transition:opacity .8s}
+  .desk{position:absolute;left:50%;top:68%;transform:translateX(-50%);width:181%;aspect-ratio:820/190}
+  .desk .lap{position:absolute;left:50%;bottom:24%;width:31%;transform:translateX(-50%);filter:brightness(.78) contrast(1.05)}
+  .desk .bot{position:absolute;left:6%;bottom:17.3%;width:34%;filter:brightness(.86)}
+  .desk .mug{position:absolute;left:72.5%;bottom:25%;width:6.4%;filter:brightness(.8)}
+  .bub{position:absolute;left:0;top:0;width:min(420px,40vw);display:grid;background:rgb(12,18,52);border:1px solid #2a3366;border-radius:20px;padding:18px 22px;font-weight:500;font-size:17px;line-height:1.55;box-shadow:0 20px 50px #0008;pointer-events:auto;transition:opacity .4s;visibility:hidden}
+  .bub.on{visibility:visible}
+  .bub>span{grid-area:1/1}
+  .ghost{visibility:hidden}
+  .bub::before{content:"";position:absolute;width:18px;height:18px;background:rgb(16,22,56);border-left:1px solid #2a3366;border-bottom:1px solid #2a3366}
+  .bub.r::before{left:-10px;top:30px;transform:rotate(45deg)}
+  .bub.l::before{right:-10px;top:30px;transform:rotate(225deg)}
+  .bub.t::before{left:50%;bottom:-10px;transform:translateX(-50%) rotate(-45deg)}
+  .asking .fig{opacity:0;transform:translateX(-50%) translateY(30px)}
+  .asking .bub{opacity:0;pointer-events:none}
+  .typing #greet::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-left:6px;animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  @media(max-width:700px){.bub{font-size:15px;padding:14px 18px}}
+
+  </style>
+  <div class="stage">
+    <div class="seat" id="seat">
+      <div class="halo"></div>
+      <div class="chair"><svg viewBox="0 0 400 240" preserveAspectRatio="none"><defs><linearGradient id="lea" x1="0" x2="1"><stop offset="0" stop-color="#1a1c26"/><stop offset=".45" stop-color="#2c2f3d"/><stop offset="1" stop-color="#101118"/></linearGradient></defs><path d="M30 240V70Q30 8 110 4H290Q370 8 370 70V240z" fill="url(#lea)"/><path d="M58 240V82Q58 34 120 30H280Q342 34 342 82V240" fill="none" stroke="#0a0b10" stroke-width="5" opacity=".7"/><path d="M200 34V240" stroke="#0a0b10" stroke-width="3" opacity=".5"/><path d="M40 70Q40 16 110 12H290" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="4"/></svg></div>
+      <img id="figImg" src="ram.webp" alt="Ram Kumar">
+      <div class="desk"><svg viewBox="0 0 820 190" preserveAspectRatio="none"><defs><linearGradient id="dtop" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a5236"/><stop offset="1" stop-color="#4a2f1e"/></linearGradient><linearGradient id="dfr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a1a10"/><stop offset="1" stop-color="#0c0806"/></linearGradient><linearGradient id="alu" x1="0" x2="1"><stop offset="0" stop-color="#8d929e"/><stop offset=".5" stop-color="#d6d9e0"/><stop offset="1" stop-color="#7d828e"/></linearGradient><linearGradient id="led2" x1="0" x2="1"><stop offset="0" stop-color="#ffae4a" stop-opacity="0"/><stop offset=".5" stop-color="#ffae4a" stop-opacity=".9"/><stop offset="1" stop-color="#ffae4a" stop-opacity="0"/></linearGradient></defs>
+      <path d="M40 150L70 112H750L780 150z" fill="url(#dtop)"/><path d="M70 112H750" stroke="#c08a5c" stroke-opacity=".5" stroke-width="2"/><rect x="40" y="150" width="740" height="40" fill="url(#dfr)"/><rect x="40" y="150" width="740" height="4" fill="url(#led2)"/>
+      <ellipse cx="410" cy="140" rx="130" ry="7" fill="#000" opacity=".5"/>
+      </svg><img class="bot" src="robot.webp" alt="A small white and orange robot walking on the desk"><img class="lap" src="laptop.webp" alt=""><img class="mug" src="mug.webp" alt=""></div>
+    </div>
+
+    <div class="bub" id="bub"><span class="ghost" id="ghost"></span><span id="greet"></span></div>
+  </div>
+
+  <style>
+  #ans{position:absolute;left:0;right:0;top:14vh;bottom:200px;z-index:2;display:none;overflow:auto;padding:0 max(6vw,16px)}
+  .asking #ans{display:block}
+  #ans .w{max-width:900px;margin:0 auto;display:flex;gap:20px;align-items:flex-start}
+  #ans .mini{width:56px;height:56px;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 30%,#2a3a8f,#0b1033);display:grid;place-items:center;font:700 20px "Space Grotesk";box-shadow:0 0 0 2px #2b3a8f;overflow:hidden;position:relative}
+  #ans .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #ansQ{display:block;text-align:right;color:var(--soft);font-size:14px;max-width:900px;margin:0 auto 18px}
+  #ansT{font:500 clamp(19px,2.3vw,26px)/1.55 "Space Grotesk",sans-serif;white-space:pre-wrap;margin:0}
+  #ansN{font-size:12px;color:var(--dim);margin-top:14px}
+  .think{color:var(--soft)}
+  .think::after{content:"…";animation:pulse 1s infinite}
+  </style>
+  <div id="ans" aria-live="polite"><span id="ansQ"></span><div class="w"><div class="mini" id="mini">RK</div><div><p id="ansT"></p><div id="ansN">Answered by Ram's PA from Ram's profile.</div></div></div></div>
+
+  <style>
+  .chat{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 max(6vw,16px) 26px}
+  .chat form{max-width:1020px;margin:0 auto;display:flex;align-items:center;gap:8px;background:rgba(14,20,56,.96);border:1px solid #2b3570;border-radius:22px;padding:10px 10px 10px 16px;box-shadow:0 20px 60px #000a}
+  .chat form:focus-within{border-color:#4a5cc0;box-shadow:0 0 0 4px #3b6cff22,0 20px 60px #000a}
+  #reset{display:none;background:none;border:0;color:var(--soft);font-size:20px;width:40px;height:40px;border-radius:10px}
+  .asking #reset{display:block}
+  #reset:hover{color:#fff;background:#ffffff12}
+  #q{flex:1;background:none;border:0;outline:0;font-size:clamp(16px,1.6vw,19px);padding:10px 4px;min-height:44px}
+  #q::placeholder{color:#8f97bf}
+  .send{width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#5b7cff,#9b5cff);display:grid;place-items:center;box-shadow:0 6px 20px #6b5cff66;flex:none}
+  .send:hover{filter:brightness(1.15)}
+  .send svg{width:22px;height:22px}
+  .chips{max-width:1020px;margin:14px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .chips button{background:rgba(10,16,48,.94);border:1px solid #2a3366;border-radius:999px;padding:10px 20px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d5dbf5;min-height:42px}
+  .chips button:hover{border-color:#4a5cc0;color:#fff;background:rgba(30,40,100,.7)}
+  @media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:2px}.chips button{flex:none;padding:8px 14px;font-size:11px}#ans{top:205px;bottom:250px}}
+  </style>
+  <div class="chat">
+    <form id="f"><button type="button" id="reset" title="Start over" aria-label="Start over">↻</button><input id="q" autocomplete="off" placeholder="Ask about my experience, my lab, or certifications…" aria-label="Ask Ram's PA"><button class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<!-- certifications modal -->
+<style>
+#cm{position:fixed;inset:0;z-index:20;display:none;place-items:start center;padding:80px 16px 16px;background:rgba(2,6,23,.55);backdrop-filter:blur(4px)}
+#cm.open{display:grid}
+.cmb{width:min(640px,100%);max-height:calc(100vh - 100px);overflow:auto;background:#0b1030f2;border:1px solid #262f66;border-radius:22px;padding:26px;box-shadow:0 30px 80px #000c;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.cmh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cmh small{color:#c7a54a;letter-spacing:.14em;font-size:11px}
+.cmh h3{font:700 clamp(26px,3.4vw,34px)/1.1 "Space Grotesk";margin:6px 0 4px;letter-spacing:-.02em}
+.cmh h3 span{color:#f2c94c}
+.cmh p{color:var(--soft);margin:0;font-size:14px}
+#cmx{background:none;border:0;color:var(--soft);font-size:24px;width:40px;height:40px;border-radius:10px}
+#cmx:hover{background:#ffffff12;color:#fff}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+.cc{background:#0f163d;border:1px solid #222a5c;border-radius:16px;padding:18px}
+.cc .iss{font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.cc .seal{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 22px "Space Grotesk";margin:14px 0;color:#fff}
+.cc b{display:block;font:600 17px/1.3 "Space Grotesk"}
+.cc p{margin:4px 0 0;color:var(--soft);font-size:13px}
+</style>
+<div id="cm" role="dialog" aria-modal="true" aria-labelledby="cmt">
+  <div class="cmb">
+    <div class="cmh"><div><small class="mono">● A FEW STAMPS FROM THE EDUCATION WORLD</small><h3 id="cmt">Small details. <span>Certified.</span></h3><p>Educator certifications Ram holds.</p></div><button id="cmx" aria-label="Close">×</button></div>
+    <div class="cg" id="cg"></div>
+  </div>
+</div>
+
+<!-- contact toast -->
+<style>
+#toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:25;background:#0f163d;border:1px solid #2b3570;border-radius:16px;padding:14px 18px;display:none;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 20px 50px #000b;max-width:calc(100vw - 32px)}
+#toast.show{display:grid;gap:10px}
+#toast .tr{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#toast .tr b{white-space:nowrap}
+#toast b{font-weight:600}
+#toast button{background:linear-gradient(135deg,#5b7cff,#9b5cff);border:0;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px}
+#toast a{color:#9fb2ff}
+</style>
+<div id="toast" role="status"><div class="tr"><span>Email: <b>ramcherrygana@gmail.com</b></span><button class="cp" data-v="ramcherrygana@gmail.com">Copy</button><a href="mailto:ramcherrygana@gmail.com">Open mail</a></div><div class="tr"><span>Phone: <b>+971 55 119 9801</b></span><button class="cp" data-v="+971551199801">Copy</button><a href="tel:+971551199801">Call</a></div></div>
+
+<!-- ================= EXPERIENCE ================= -->
+<style>
+#exp{display:none;min-height:100%;background:radial-gradient(ellipse at 80% 0%,#0d1650 0%,transparent 55%),radial-gradient(ellipse at 0% 40%,#0a1240 0%,transparent 50%),var(--bg)}
+body.exp{overflow:auto}
+body.exp #exp{display:block}
+.ex{max-width:960px;margin:0 auto;padding:28px max(5vw,16px) 60px}
+.exbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font-family:"Space Grotesk";letter-spacing:.12em;font-size:14px;text-transform:uppercase}
+.exbar button,.exbar a{background:none;border:0;color:#c9d0f0;text-decoration:none;padding:8px 0}
+.exbar button:hover,.exbar a:hover{color:#fff}
+.exbar .sp{margin-right:auto}
+.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.pre{opacity:0;transform:translateY(24px)}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:70px;border:1px solid #233480;background:#0b1550;color:#7fa0ff;border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:.1em}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#5b8cff;box-shadow:0 0 8px #5b8cff}
+.ex h1{font:700 clamp(54px,10vw,104px)/.95 "Space Grotesk";letter-spacing:-.035em;margin:22px 0 12px}
+.ex .role{font:500 clamp(22px,3.2vw,32px)/1.2 "Space Grotesk";margin:0 0 18px}
+.ex .tagline{color:var(--soft);font-size:12px;letter-spacing:.14em;line-height:1.9}
+.about{margin-top:56px;display:grid;gap:22px}
+.about p{font-size:clamp(18px,2vw,21px);line-height:1.7;color:#b9c1e4;margin:0;max-width:40em}
+.about p b{color:#fff;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin:80px 0}
+.stat{background:linear-gradient(180deg,#0c1338,#080d28);border:1px solid #182050;border-radius:20px;padding:30px 26px}
+.stat .num{font:700 clamp(46px,6vw,60px)/1 "Space Grotesk";letter-spacing:-.02em}
+.stat .num i{font-style:normal;color:var(--blue)}
+.stat b{display:block;margin-top:22px;font:600 18px "Space Grotesk"}
+.stat small{display:block;color:var(--dim);font-size:12px;margin-top:6px}
+.eyebrow{color:#5b7cff;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px}
+.ex h2{font:700 clamp(36px,5vw,52px)/1.05 "Space Grotesk";letter-spacing:-.025em;margin:0 0 36px}
+section.blk{margin-top:110px}
+</style>
+<main id="exp">
+  <div class="ex">
+    <div class="exbar"><button data-view="home" class="sp">← Home</button><button data-view="projects">◧ Projects</button><a href="https://www.linkedin.com/in/ramkumar-robotics/" target="_blank" rel="noopener">LinkedIn ↗</a><button class="contactBtn">✉ Contact</button></div>
+    <span class="badge mono">BASED IN DUBAI · KG–12 ROBOTICS &amp; AI</span>
+    <h1>Ram Kumar</h1>
+    <p class="role grad">Robotics, Innovation &amp; AI Educator</p>
+    <div class="tagline mono">EDUCATIONAL ROBOTICS • AI • CODING • ROBOT BUILDING • STEAM • COMPETITION TRAINING</div>
+    <div class="about">
+      <p class="rv">I believe <b>every student can be an inventor</b>. They just need the right tools, the right challenge, and someone who believes in their ideas.</p>
+      <p class="rv">For <b>10 years</b> I've worked in robotics, AI and STEAM education. Today I run Lab Operations for Robotics, Innovation &amp; AI at <b>Fortes Education, Dubai</b>, supporting students from KG to Grade 12 as they code, build and test their own robots and AI projects.</p>
+      <p class="rv">I run and manage robotics, AI and innovation labs, train student teams for robotics and STEAM competitions, teach coding, robot building and AI through hands-on projects, and support K–12 teachers and students across all STEAM activities.</p>
+      <p class="rv">I'm always happy to connect with educators, school leaders and EdTech professionals who are passionate about preparing young people for an AI-driven future.</p>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><div class="num"><span data-n="10">10</span><i>+</i></div><b>Years in STEAM</b><small class="mono">Robotics • AI • Coding</small></div>
+      <div class="stat rv"><div class="num"><span data-n="9">9</span><i>+</i></div><b>Years at GEMS DAA</b><small class="mono">Robotics &amp; Innovation</small></div>
+      <div class="stat rv"><div class="num"><span data-n="5">5</span></div><b>Educator Certifications</b><small class="mono">Google • Gemini • Apple • more</small></div>
+    </div>
+
+    <style>
+    .tl{position:relative;padding-left:34px}
+    .tl::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:#141b44}
+    .tl .glow{position:absolute;left:5px;top:0;width:4px;height:0;border-radius:2px;background:linear-gradient(#5b7cff,#9b5cff);box-shadow:0 0 16px #5b7cff}
+    .job{position:relative;background:linear-gradient(180deg,#0b1236,#080d28);border:1px solid #182050;border-radius:20px;padding:30px clamp(20px,3vw,40px);margin-bottom:28px;transition:border-color .3s}
+    .job:hover,.job.on{border-color:#3a4cb0}
+    .job::before{content:"";position:absolute;left:-34px;top:38px;width:14px;height:14px;border-radius:50%;background:#0b1236;border:2px solid #3a4cb0}
+    .job.on::before{background:#5b7cff;box-shadow:0 0 12px #5b7cff}
+    .when{display:inline-flex;align-items:center;gap:8px;background:#0e1850;border:1px solid #1f2c78;color:#8aa6ff;border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.08em}
+    .when::before{content:"";width:6px;height:6px;border-radius:50%;background:#7b5cff}
+    .job h3{font:700 clamp(22px,3vw,30px)/1.15 "Space Grotesk";margin:16px 0 6px;letter-spacing:-.01em}
+    .job .org{color:#8aa6ff;font-weight:600}
+    .job .org span{color:var(--dim);font-weight:400}
+    .job p{color:#b9c1e4;margin:14px 0 0}
+    .job h4{font:500 11px "JetBrains Mono";letter-spacing:.16em;color:var(--dim);margin:22px 0 10px}
+    .job ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .job li{position:relative;padding-left:20px;color:#c6cdee}
+    .job li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#4d6cff;box-shadow:0 0 8px #4d6cff}
+    </style>
+    <section class="blk"><p class="eyebrow mono">Work history</p><h2>Career Timeline</h2>
+      <div class="tl" id="tl"><div class="glow" id="glow"></div>
+        <article class="job rv"><span class="when mono">AUG 2026 — PRESENT</span><h3>Lab Operations &amp; Technician – Robotics, Innovation &amp; AI</h3><div class="org">Fortes Education <span>• Dubai, UAE</span></div><p>Leading hands-on robotics, coding and AI learning for students from KG to Grade 12 across the school's Robotics, Innovation &amp; AI labs.</p><h4>RESPONSIBILITIES &amp; KEY CONTRIBUTIONS</h4><ul><li>Run day-to-day operations of the Robotics, Innovation &amp; AI labs.</li><li>Work with students from KG to Grade 12 on STEAM, coding, robot building and AI projects.</li><li>Train and prepare student teams for robotics and STEAM competitions.</li><li>Set up robotics kits, AI robots, equipment and hands-on lab sessions.</li><li>Support teachers across all grades in bringing robotics and AI into their lessons.</li></ul></article>
+        <article class="job rv"><span class="when mono">9 YEARS</span><h3>Robotics &amp; Innovation Assistant</h3><div class="org">GEMS Dubai American Academy <span>• GEMS Education, Dubai</span></div><p>Supported robotics, innovation and STEAM programmes for students across the school.</p></article>
+        <article class="job rv"><span class="when mono">2 YEARS</span><h3>Operations Assistant</h3><div class="org">GEMS Dubai Nations Academy <span>• GEMS Education, Dubai</span></div><p>Kept school operations, resources and events running smoothly.</p></article>
+        <article class="job rv"><span class="when mono">JUN 2012 — JUN 2015</span><h3>Diploma, Computer / IT Administration &amp; Management</h3><div class="org">Sanketika Vidya Parishad Engineering College</div><p>Education.</p></article>
+      </div>
+    </section>
+
+
+    <style>
+    .pf{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 24px}
+    .pf button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid #2a3366;background:#0b1236;color:#d5dbf5;font-weight:600;font-size:14px}
+    .pf button[aria-pressed=true]{background:linear-gradient(135deg,#5b7cff,#9b5cff);border-color:transparent;color:#fff}
+    .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+    .pc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#0b1236,#080d28);border:1px solid #182050;border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .3s,border-color .3s}
+    .pc:hover{transform:translateY(-4px);border-color:#3a4cb0}
+    .pc:focus-visible{outline:3px solid #5b7cff;outline-offset:3px}
+    .pc[hidden]{display:none}
+    .pth{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111}
+    .pth>svg,.pbig>svg{position:absolute;inset:0;width:100%;height:100%}
+    .pc .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .ptag{align-self:flex-start;font:500 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#8aa6ff;border:1px solid #1f2c78;background:#0e1850;border-radius:999px;padding:3px 10px}
+    .pc b{font:600 20px/1.25 "Space Grotesk",sans-serif;color:#fff}
+    .pc p{margin:0;color:var(--soft);font-size:14px}
+    .pc .go{margin-top:auto;padding-top:8px;color:#8aa6ff;font-weight:600;font-size:14px}
+    .rep{position:absolute;inset:0;overflow:hidden;background:#2a2a2c}
+    .kbw{position:absolute;inset:0;animation:kb 16s ease-in-out infinite alternate;transform-origin:45% 55%}.rep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    @keyframes kb{0%{transform:scale(1.02)}50%{transform:scale(1.18) translate(3%,-2%)}100%{transform:scale(1.12) translate(-4%,1%)}}
+    .scan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0 47%,rgba(255,110,60,.85) 50%,transparent 53%);background-size:200% 100%;animation:scan 4.5s linear infinite;mix-blend-mode:screen}
+    @keyframes scan{from{background-position:100% 0}to{background-position:-100% 0}}
+    .pin{position:absolute;transform:translate(-50%,-50%);opacity:0;animation:pin 12s infinite}
+    .pin i{display:block;width:16px;height:16px;border-radius:50%;background:#9fcb32;border:3px solid #fff}
+    .pin span{position:absolute;left:22px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(10,14,40,.88);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px}
+    .pin.l span{left:auto;right:22px}
+    @keyframes pin{0%,4%{opacity:0}8%,92%{opacity:1}100%{opacity:0}}
+    </style>
+
+    <style>
+    .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+    .lc{background:linear-gradient(180deg,#0b1236,#080d28);border:1px solid #182050;border-radius:20px;overflow:hidden;transition:transform .3s,border-color .3s}
+    .lc:hover{transform:translateY(-4px);border-color:#3a4cb0}
+    .lc .art{height:150px;position:relative;overflow:hidden}
+    .lc .art svg{position:absolute;inset:0;width:100%;height:100%}
+    .lc .tx{padding:20px 22px 24px}
+    .lc b{display:block;font:600 20px "Space Grotesk"}
+    .lc p{margin:6px 0 0;color:var(--soft);font-size:15px}
+    </style>
+    <section class="blk"><p class="eyebrow mono">Day to day</p><h2>In the Lab</h2><div class="lab" id="lab"></div></section>
+
+    <style>
+    .tk{display:flex;flex-wrap:wrap;gap:10px}
+    .tk span{border:1px solid #232c64;background:#0b1236;border-radius:12px;padding:10px 16px;font-weight:500;color:#d5dbf5}
+    .tk span.hi{border-color:#3b52c9;background:linear-gradient(135deg,#13207a,#25147a)}
+    </style>
+    <section class="blk"><p class="eyebrow mono">My toolkit</p><h2>Skills &amp; Focus</h2><div class="tk"><span class="hi">Educational Technology</span><span class="hi">Artificial Intelligence</span><span class="hi">Robot Programming</span><span>Educational Robotics</span><span>Coding</span><span>Robot Building</span><span>STEAM</span><span>Competition Training</span><span>Lab Operations</span><span>Google for Education</span><span>Gemini</span><span>iPad &amp; Mac</span><span>MagicSchool AI</span><span>Seesaw</span></div></section>
+
+    <style>
+    .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+    .ce{background:linear-gradient(180deg,#0b1236,#080d28);border:1px solid #182050;border-radius:20px;padding:24px}
+    .ce .iss{font:500 11px "JetBrains Mono";letter-spacing:.16em;color:#5b7cff}
+    .ce b{display:block;font:600 20px/1.25 "Space Grotesk";margin:10px 0 6px}
+    .ce p{margin:0;color:var(--soft);font-size:14px}
+    </style>
+    <section class="blk"><p class="eyebrow mono">Credentials</p><h2>Certifications</h2><div class="certs" id="certs"></div></section>
+
+    <style>
+    .cta{margin-top:120px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#16207a55,transparent 70%);border:1px solid #182050;border-radius:28px;padding:clamp(40px,6vw,70px) 20px}
+    .cta h2{margin-bottom:14px}
+    .cta p{color:var(--soft);max-width:34em;margin:0 auto 28px}
+    .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .btns a,.btns button{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:14px 22px;font-weight:600;text-decoration:none;border:1px solid #2b3570;background:#0e1442;min-height:48px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+    .btns .pri{background:linear-gradient(135deg,#5b7cff,#9b5cff);border:0}
+    .btns a:hover,.btns button:hover{filter:brightness(1.15)}
+    .mail{margin-top:16px;color:var(--soft);font-size:14px}
+    footer{text-align:center;color:var(--dim);font-size:11px;letter-spacing:.16em;margin-top:60px}
+    </style>
+    <div class="cta rv"><h2>Interested in working together?</h2><p>Let's talk about bringing hands-on robotics, coding and AI to your students, your school or your next STEAM competition.</p><div class="btns"><button class="pri" data-view="home">Ask Ram's PA</button><a href="https://www.linkedin.com/in/ramkumar-robotics/" target="_blank" rel="noopener">View LinkedIn</a><button class="contactBtn">Email me</button><button class="contactBtn">Call me</button></div><div class="mail">ramcherrygana@gmail.com · +971 55 119 9801</div></div>
+    <footer class="mono">DESIGNED FOR RAM KUMAR • 2026</footer>
+  </div>
+</main>
+<style>
+#prj{display:none;min-height:100%;background:radial-gradient(ellipse at 15% 0%,#14165a 0%,transparent 55%),radial-gradient(ellipse at 100% 40%,#0a1240 0%,transparent 50%),var(--bg)}
+body.prj{overflow:auto}
+body.prj #home{display:none}
+body.prj #prj{display:block}
+#prj .ph1{font:700 clamp(54px,10vw,104px)/.95 "Space Grotesk",sans-serif;letter-spacing:-.035em;margin:22px 0 12px}
+#prj .intro{font-size:clamp(17px,2vw,20px);line-height:1.65;color:#b9c1e4;max-width:44em;margin:0 0 40px}
+#prj .pf{margin:0 0 24px}
+</style>
+<main id="prj">
+  <div class="ex">
+    <div class="exbar"><button data-view="home" class="sp">← Home</button><button data-view="experience">▤ Experience</button><a href="https://www.linkedin.com/in/ramkumar-robotics/" target="_blank" rel="noopener">LinkedIn ↗</a><button class="contactBtn">✉ Contact</button></div>
+    <span class="badge mono">FAB LAB · PHYSICAL BUILDS · SIMULATIONS</span>
+    <h1 class="ph1">Projects</h1>
+    <p class="role grad">Designed, built and taught</p>
+    <p class="intro">Hands-on STEM work from the fab lab: physical builds students can hold, and simulations they can learn from. Tap any project to open it.</p>
+    <section id="projlist">
+      <div class="pf" role="group" aria-label="Filter projects"><button data-k="all" aria-pressed="true">All projects</button><button data-k="build" aria-pressed="false">Physical builds</button><button data-k="sim" aria-pressed="false">Simulations</button></div>
+      <div class="pgrid" id="pgrid"></div>
+    </section>
+    <footer class="mono">DESIGNED FOR RAM KUMAR • 2026</footer>
+  </div>
+</main>
+
+
+<script>
+{
+const AVATAR='ram-face.webp';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const CERTS=[["GOOGLE","Google Certified Educator","Level 1 & Level 2 — using Google tools to plan, teach and run digital classrooms.","#4285f4","G"],["GOOGLE · GEMINI","Gemini Certified Educator","Also a Gemini Certified Student — using Gemini AI responsibly in teaching and learning.","#8e6cf0","✦"],["APPLE","Apple Teacher","iPad & Mac — creative, hands-on learning with Apple devices.","#6e7383",""],["MAGICSCHOOL AI","MagicSchool AI Certified Educator","AI tools that help teachers plan, differentiate and save time.","#ff5a5f","M"],["SEESAW","Seesaw Certified Educator","Student portfolios and family engagement with Seesaw.","#2bb673","S"]];
+const LAB=[["Run the labs","Day-to-day operations of the Robotics, Innovation & AI labs.","lab"],["Coach competition teams","Training and preparing student teams for robotics and STEAM competitions.","trophy"],["Teach coding & AI","Coding, robot building and AI through hands-on projects.","code"],["Set up kits & robots","Robotics kits, AI robots and equipment, ready for every session.","kit"],["Support teachers","Helping teachers in every grade bring robotics and AI into lessons.","people"],["KG to Grade 12","From first robots in KG to competition builds in Grade 12.","grow"]];
+const NOW=["Robotics teams at Fortes","AI lab sessions, KG–12","STEAM competition builds","Robots that drive straight"];
+
+/* avatar */
+if(AVATAR){$('#mini').innerHTML=`<img src="${AVATAR}" alt="">`}
+
+/* city in window */
+let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;let c='';let x=0;while(x<200){const w=20+rnd()*30,h=200+rnd()*420;c+=`<rect x="${x}" y="${760-h}" width="${w}" height="${h}" fill="#0c1236"/>`;for(let y=770-h;y<750;y+=14)for(let xx=x+4;xx<x+w-4;xx+=8)if(rnd()>.6)c+=`<rect x="${xx}" y="${y}" width="4" height="6" fill="#ffcf7a" opacity="${.4+rnd()*.6}"/>`;x+=w+2}$('#cityL').innerHTML=c;
+
+/* parallax */
+
+/* currently building rotator */
+let ni=0;setInterval(()=>{const el=$('#now');el.style.opacity=0;setTimeout(()=>{ni=(ni+1)%NOW.length;el.textContent=NOW[ni];el.style.opacity=1},300)},3500);
+
+/* greeting typer */
+const G="Hey! I'm Ram. I run the robotics and AI labs at Fortes Education in Dubai. Ask me anything about my work, my students' robots or my certifications.";
+function type(el,txt,done){window.RAMTALK=1;el.textContent='';el.parentElement.classList.add('typing');let i=0;const t=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(t);window.RAMTALK=0;el.parentElement.classList.remove('typing');done&&done()}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:22)}
+{const an=new Image();an.onload=()=>{$('#figImg').src=an.src};an.src='ram-anim.webp'}
+$('#ghost').textContent=G+' \u25CF';
+/* place avatar + bubble so nothing overlaps */
+function place(){const st=$('.stage'),bub=$('#bub');if(!st||document.body.classList.contains('exp')||document.body.classList.contains('prj'))return;
+ const W=innerWidth,H=innerHeight;let barB=0;$$('.bar > *').forEach(e=>{barB=Math.max(barB,e.getBoundingClientRect().bottom)});
+ const chatT=$('#f').getBoundingClientRect().top-8;
+ const fit=b=>chatT-4-.94*b;            // seat top so desk surface sits just above chat
+ let b=Math.min(500,W*.55,(chatT-8-barB)/.91);b=Math.max(b,120);
+ let seatTop=fit(b),mode='',bw=0,bl=0,bt=0,bh=0;
+ const measure=w=>{bub.style.width=w+'px';return bub.offsetHeight};
+ const side=(dir)=>{const edge=dir>0?W/2+.27*b+14:W/2-.27*b-14,avail=dir>0?W-edge-16:edge-16;if(avail<250)return false;bw=Math.min(420,avail);bh=measure(bw);bt=Math.max(barB+10,Math.min(seatTop+.06*b,chatT-10-bh));if(bt+bh>chatT-10)return false;bl=dir>0?edge:edge-bw;mode=dir>0?'r':'l';return true};
+ if(!side(1)&&!side(-1)){bw=Math.min(460,W-32);bh=measure(bw);bt=barB+10;const nb=Math.min(b,(chatT-4-(bt+bh+16))/.91);if(nb>=110){b=nb;seatTop=fit(b);mode='t';bl=(W-bw)/2}else{mode='';}}
+ st.style.setProperty('--b',b+'px');st.style.setProperty('--d',(H-(seatTop+b))+'px');
+ bub.classList.remove('r','l','t','on');if(mode){bub.classList.add(mode,'on');bub.style.left=bl+'px';bub.style.top=bt+'px';bub.style.width=bw+'px'}}
+addEventListener('resize',place);if(window.ResizeObserver){const ro=new ResizeObserver(place);ro.observe($('.bar'));ro.observe($('.chat'))}
+document.fonts&&document.fonts.ready.then(place);
+place();setTimeout(()=>type($('#greet'),G),500);
+
+/* chips */
+const START=["What do you do at Fortes?","What projects have you done?","Tell me about your experience","How can I contact you?"];
+const FOLLOW={proj:["Tell me about the Dolphin Alarm","What is the time capsule?","How does the engine simulation work?"],fortes:["Do you train competition teams?","Which grades do you teach?","Tell me about your experience"],exp:["What did you do at GEMS?","Where did you study?","How can I contact you?"],cert:["What do you do at Fortes?","Do you use AI in teaching?","How can I contact you?"],contact:["Tell me about your experience","Your certifications?","What do you do at Fortes?"]};
+function chips(list){$('#chips').innerHTML=list.map(t=>`<button>${esc(t)}</button>`).join('')}
+chips(START);
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+
+/* AI */
+function local(q){q=q.toLowerCase();
+ if(/^(hi|hey|hello|salam|good (morning|afternoon|evening))\b/.test(q))return["Hey, nice to meet you! I'm Ram. Ask me about my robotics lab at Fortes, my experience, my certifications or how to reach me.","fortes"];
+ if(/time capsule|capsule|50 years/.test(q))return["I designed and 3D printed a time capsule to hold 50 years of the school's records, photos and messages. Once it was filled and sealed, we buried it in the school grounds for a future generation to open. It turned a printing project into a moment the whole school shared.","proj"];
+ if(/dolphin|shark|expo/.test(q))return["Dolphin Alarm was a Grade 5 project for Expo 2020 Dubai. My students built an electro-sensory alarm: when a big shark swims too close, the sensor picks it up and the alarm rings. They presented it at Expo 2020 and explained the science to visitors.","proj"];
+ if(/replica|laser|scale model|school building/.test(q))return["I built a scale replica of our school campus on the fab lab laser cutter, in birch plywood and MDF. The curved four-storey classroom wing is built floor by floor with every window cut out, with bridges linking it to the main block and its courtyard.","proj"];
+ if(/3d print|printing|printer|slic/.test(q))return["My 3D printing learning journey is an interactive simulation that walks students through the whole process: design the part, slice it into layers, watch it print layer by layer, then test and improve it, all before they touch a real printer. I also used 3D printing for the school time capsule.","proj"];
+ if(/game|gaming/.test(q))return["I built gaming simulations that turn lessons into play. Students move through levels, solve challenges and get instant feedback, and every level is matched to a learning goal.","proj"];
+ if(/engine|car|piston|four.stroke/.test(q))return["My car engine learning journey is a simulation of a four-stroke engine. Students follow the piston, crankshaft and valves through intake, compression, power and exhaust, and see how up-and-down motion becomes rotation.","proj"];
+ if(/project|portfolio|what have you (made|built|done)|simulation|showcase/.test(q))return["I've designed, built and taught six projects: a 3D-printed school time capsule, the Dolphin Alarm shark-warning project my Grade 5 students showed at Expo 2020 Dubai, and a laser-cut replica of our school, plus three learning simulations on 3D printing, gaming and car engines. Tap Projects at the top of the page to see them all with their animations.","proj"];
+ if(/who are you|about you|yourself|introduce/.test(q))return["I'm Ram Kumar, a robotics, innovation and AI educator in Dubai. I run the Robotics, Innovation & AI labs at Fortes Education and have spent 10 years in STEAM and educational robotics.","exp"];
+ if(/skill|tool|good at|expert/.test(q))return["My strongest areas are educational technology, artificial intelligence and robot programming, plus coding, robot building, STEAM and competition training. I also work with Google for Education, Gemini, iPad & Mac, MagicSchool AI and Seesaw.","cert"];
+ if(/belie|philosoph|why|passion|love/.test(q))return["I believe every student can be an inventor. They just need the right tools, the right challenge, and someone who believes in their ideas.","fortes"];
+ if(/robot|kit|lego/.test(q)&&!/compet/.test(q))return["In my lab students build and program real robots, from simple kits in KG to competition robots and AI robots in the senior grades. I set up the kits and equipment and run the hands-on sessions.","fortes"];
+ if(/contact|email|reach|hire|linkedin|connect|mail|phone|call|number|whatsapp/.test(q))return["You can email me at ramcherrygana@gmail.com or call me on +971 55 119 9801. You can also connect with me on LinkedIn at linkedin.com/in/ramkumar-robotics.","contact"];
+ if(/cert|qualif|google|apple|gemini|seesaw|magic/.test(q))return["I'm a Google Certified Educator (Level 1 & 2), a Gemini Certified Educator and Gemini Certified Student, an Apple Teacher for iPad & Mac, a MagicSchool AI Certified Educator and a Seesaw Certified Educator.","cert"];
+ if(/gems|before|previous|dubai american|nations/.test(q))return["Before Fortes I spent 9 years as Robotics & Innovation Assistant at GEMS Dubai American Academy, supporting robotics, innovation and STEAM programmes across the school, and 2 years as Operations Assistant at GEMS Dubai Nations Academy.","exp"];
+ if(/experience|career|background|work history/.test(q))return["I've spent 10 years in robotics, AI and STEAM education. Today I run the Robotics, Innovation & AI labs at Fortes Education in Dubai, and before that I spent 9 years in robotics and innovation at GEMS Dubai American Academy and 2 years in operations at GEMS Dubai Nations Academy.","exp"];
+ if(/study|educat|degree|diploma|college/.test(q))return["I studied at Sanketika Vidya Parishad Engineering College, where I earned a Diploma in Computer/IT Administration and Management (2012–2015).","exp"];
+ if(/compet|team|train/.test(q))return["Yes! Training student teams for robotics and STEAM competitions is one of my favourite parts of the job. I coach K–12 teams from first build to competition day.","fortes"];
+ if(/grade|kg|age|student/.test(q))return["I work with every age group, from KG all the way to Grade 12. The little ones start with simple robots and coding, and the older students build and program competition robots and AI projects.","fortes"];
+ if(/ai\b|artificial|teaching/.test(q))return["AI is a big part of how I teach. I bring AI robots and tools into the lab, and I help teachers across all grades use robotics and AI in their own lessons.","fortes"];
+ if(/fortes|do you do|job|role|lab/.test(q))return["At Fortes Education I run the Robotics, Innovation & AI labs. I work with students from KG to Grade 12 on coding, robot building and AI projects, set up kits and AI robots for every session, train competition teams and support teachers across the school.","fortes"];
+ return["That's a good one. I'd rather answer it myself, so drop me an email at ramcherrygana@gmail.com or call me on +971 55 119 9801.","contact"]}
+let busy=false;
+async function ask(q){q=(q||'').trim();if(!q||busy)return;busy=true;$('#q').value='';document.getElementById('home').classList.add('asking');$('#ansQ').textContent=q;const T=$('#ansT');T.textContent='Thinking';T.classList.add('think');
+ const fb=local(q);await new Promise(r=>setTimeout(r,450));
+ T.classList.remove('think');T.textContent='';const ans=fb[0];let i=0;
+ await new Promise(res=>{const t=setInterval(()=>{T.textContent=ans.slice(0,i+=3);if(i>=ans.length){clearInterval(t);res()}},16)});
+ T.textContent=ans;chips(FOLLOW[fb[1]]||START);busy=false}
+$('#f').addEventListener('submit',e=>{e.preventDefault();ask($('#q').value)});
+$('#reset').addEventListener('click',()=>{document.getElementById('home').classList.remove('asking');chips(START);$('#q').focus()});
+
+/* cert modal */
+$('#cg').innerHTML=CERTS.map(c=>`<div class="cc"><div class="iss mono">${esc(c[0])}</div><div class="seal" style="background:${c[3]}">${esc(c[4]||'✓')}</div><b>${esc(c[1])}</b><p>${esc(c[2])}</p></div>`).join('');
+$('#certs').innerHTML=CERTS.map(c=>`<div class="ce rv"><div class="iss">${esc(c[0])}</div><b>${esc(c[1])}</b><p>${esc(c[2])}</p></div>`).join('');
+const cm=$('#cm');
+$('#certBtn').addEventListener('click',()=>{cm.classList.add('open');$('#cmx').focus()});
+$('#cmx').addEventListener('click',()=>cm.classList.remove('open'));
+cm.addEventListener('click',e=>{if(e.target===cm)cm.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){cm.classList.remove('open');$('#toast').classList.remove('show')}});
+
+/* contact toast */
+let tt;function contact(){const t=$('#toast');t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),10000)}
+$('#contactTop').addEventListener('click',contact);$$('.contactBtn').forEach(b=>b.addEventListener('click',contact));
+$$('#toast .cp').forEach(btn=>btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(btn.dataset.v);btn.textContent='Copied ✓'}catch(e){btn.textContent='Select & copy'}setTimeout(()=>btn.textContent='Copy',2000)}));
+
+/* lab cards art */
+const ART={lab:`<rect width="400" height="150" fill="#0d1a5c"/><g stroke="#ffffff22">${Array.from({length:12},(_,i)=>`<path d="M${i*36} 0v150"/>`).join('')}</g><path d="M20 110c80-50 140 30 220-20s100-10 150-30" stroke="#05070f" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="170" y="62" width="64" height="34" rx="8" fill="#ffc21a"/><circle cx="184" cy="98" r="9" fill="#111"/><circle cx="220" cy="98" r="9" fill="#111"/><circle cx="192" cy="76" r="4" fill="#7df9ff"/><circle cx="212" cy="76" r="4" fill="#7df9ff"/>`,
+trophy:`<rect width="400" height="150" fill="#2a1a52"/><circle cx="200" cy="75" r="90" fill="#ffd34d22"/><path d="M170 30h60v26a30 30 0 0 1-60 0z" fill="#f2c94c"/><path d="M170 36h-18a14 14 0 0 0 18 22M230 36h18a14 14 0 0 1-18 22" fill="none" stroke="#f2c94c" stroke-width="6"/><rect x="192" y="84" width="16" height="20" fill="#d9a93a"/><rect x="176" y="104" width="48" height="14" rx="3" fill="#3a2a18"/>`,
+code:`<rect width="400" height="150" fill="#061a14"/><g font-family="JetBrains Mono,monospace" font-size="15" fill="#5cff9d"><text x="24" y="40">robot.forward(30)</text><text x="24" y="64">if sensor.sees_line():</text><text x="44" y="88">robot.turn_left()</text><text x="24" y="112">ai.detect("ball")</text></g><rect x="200" y="98" width="10" height="16" fill="#5cff9d"/>`,
+kit:`<rect width="400" height="150" fill="#3a1414"/><rect x="60" y="60" width="90" height="60" rx="6" fill="#ff5a4d"/><rect x="160" y="40" width="80" height="80" rx="6" fill="#ffc21a"/><rect x="250" y="70" width="90" height="50" rx="6" fill="#16a3d9"/><g fill="#fff" opacity=".85"><rect x="72" y="80" width="50" height="6"/><rect x="172" y="60" width="44" height="6"/><rect x="262" y="86" width="50" height="6"/></g>`,
+people:`<rect width="400" height="150" fill="#13205e"/><circle cx="150" cy="60" r="22" fill="#9fb2ff"/><path d="M110 130c0-30 18-46 40-46s40 16 40 46z" fill="#9fb2ff"/><circle cx="240" cy="66" r="18" fill="#ffd34d"/><path d="M208 130c0-26 14-40 32-40s32 14 32 40z" fill="#ffd34d"/>`,
+grow:`<rect width="400" height="150" fill="#0f2a3a"/>${[0,1,2,3,4,5].map(i=>`<rect x="${60+i*48}" y="${120-i*16}" width="36" height="${16+i*16}" rx="4" fill="${['#5fd3ff','#4d9cff','#5b7cff','#7b6cff','#9b5cff','#c45cff'][i]}"/>`).join('')}<text x="56" y="140" font-family="JetBrains Mono" font-size="12" fill="#9aa3c7">KG</text><text x="292" y="140" font-family="JetBrains Mono" font-size="12" fill="#9aa3c7">G12</text>`};
+$('#lab').innerHTML=LAB.map(l=>`<div class="lc rv"><div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${ART[l[2]]}</svg></div><div class="tx"><b>${esc(l[0])}</b><p>${esc(l[1])}</p></div></div>`).join('');
+
+/* views */
+function view(v){const exp=v==='experience',prj=v==='projects';document.body.classList.toggle('exp',exp);document.body.classList.toggle('prj',prj);history.replaceState(null,'',exp?'#experience':prj?'#projects':location.pathname+location.search);if(exp){scrollTo(0,0);setupReveal()}else if(prj){scrollTo(0,0)}else setTimeout(place,30)}
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
+addEventListener('hashchange',()=>view(location.hash==='#experience'?'experience':location.hash==='#projects'?'projects':'home'));
+
+/* reveal + counters + timeline glow */
+let io=null;
+function setupReveal(){if(io||!('IntersectionObserver' in window))return;
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');const n=e.target.querySelector('[data-n]');if(n){const to=+n.dataset.n;let k=0;const t=setInterval(()=>{n.textContent=++k>=to?to:k;if(k>=to)clearInterval(t)},60)}if(e.target.classList.contains('job'))e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+ $$('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight*.9){el.classList.add('pre');const n=el.querySelector('[data-n]');if(n)n.textContent='0'}io.observe(el)})}
+addEventListener('scroll',()=>{if(!document.body.classList.contains('exp'))return;const tl=$('#tl').getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.6-tl.top)/tl.height));$('#glow').style.height=(p*100)+'%'},{passive:true});
+
+if(location.hash==='#experience')view('experience');else if(location.hash==='#projects')view('projects');
+}
+</script>
+
+<style>
+#pm{position:fixed;inset:0;z-index:22;display:none;overflow-y:auto;background:rgba(2,6,23,.78);padding:max(3vh,12px) 12px}
+#pm.open{display:block}
+.pms{max-width:980px;margin:0 auto;background:#0a0f2c;border:1px solid #262f66;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #000c;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.pmb{display:flex;gap:8px;align-items:center;padding:10px;background:#0d1338;border-bottom:1px solid #222a5c;position:sticky;top:0;z-index:3}
+.pmb button{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid #2b3570;background:#0b1030;color:#e8ecff;font-weight:600}
+.pmb button:hover{border-color:#5b7cff}
+.pmb .sp{flex:1}
+.pbig{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden}
+.pbd{padding:clamp(20px,4vw,40px)}
+.pbd h3{font:700 clamp(28px,4vw,42px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:12px 0 0}
+.pbd .sub{font-size:18px;color:#b9c1e4;margin:10px 0 18px;max-width:60ch}
+.pmeta{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 0;border-block:1px solid #1d2552;font-size:15px}
+.pmeta b{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.pcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);margin-top:24px}
+@media(max-width:720px){.pcols{grid-template-columns:minmax(0,1fr)}}
+.pbd h4{font:600 18px "Space Grotesk",sans-serif;margin:22px 0 8px;color:#fff}
+.pcols>div>h4:first-child{margin-top:0}
+.pbd p{margin:0;color:#c6cdee;max-width:66ch}
+.pbd ul{margin:0;padding-left:20px;color:#c6cdee}.pbd li{margin:5px 0}
+.pchips{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:8px}
+.pchips li{margin:0;padding:6px 12px;border-radius:10px;background:#0f163d;border:1px solid #2a3366;font-size:14px;color:#d5dbf5}
+.psteps{list-style:none;padding:0!important;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.psteps li{counter-increment:s;margin:0;padding:14px;border-radius:14px;border:1px solid #222a5c;background:#0b1236;font-size:14px;color:#d5dbf5}
+.psteps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#5b7cff,#9b5cff);color:#fff;font-weight:700;margin-bottom:8px}
+</style>
+<div id="pm" role="dialog" aria-modal="true" aria-labelledby="pmt"><div class="pms"><div class="pmb"><button id="pmx">← All projects</button><span class="sp"></span><button id="pmp" aria-label="Previous project">‹</button><button id="pmn" aria-label="Next project">›</button></div><div class="pbig" id="pbig"></div><div class="pbd" id="pbd"></div></div></div>
+<script>
+{
+const P=[
+{id:'time-capsule',k:'build',tag:'Physical build',title:'3D-printed school time capsule',sub:'A printed capsule built to hold 50 years of the school\'s story, sealed and buried in the ground for a future generation to open.',
+ meta:{Audience:'Whole school community',Method:'3D printing',Year:''},
+ overview:'I designed and 3D printed a time capsule to keep 50 years of the school\'s data and memories: records, photos and messages from students and staff. Once filled and sealed, it was buried in the school grounds, turning a printing project into a shared moment the whole school was part of.',
+ role:['Designed the capsule as a 3D model','Printed, test-fitted and finished the parts','Planned what would go inside and how to seal it','Coordinated the burial with the school'],
+ skills:['3D modelling','3D printing','Design for durability','Archiving','Project planning'],
+ steps:['Decide what 50 years of data includes','Model the capsule in CAD','Print and test the fit','Fill, seal and bury'],
+ learn:['How material choice and wall thickness affect how long an object lasts','Why we archive, and what future readers will need to understand it','Taking a design from screen to a real, permanent object']},
+{id:'dolphin-alarm',k:'build',tag:'Physical build',title:'Dolphin alarm: electro-sensory shark warning',sub:'A Grade 5 project for Expo 2020 Dubai. When a big shark swims too close, the sensor picks it up and the alarm rings.',
+ meta:{Audience:'Grade 5 students',Showcased:'Expo 2020 Dubai',Method:'Electronics and sensors'},
+ overview:'Inspired by how sea animals sense the world around them, Grade 5 students built an electro-sensory alarm that protects dolphins. A sensor watches for an approaching large shark, and once it comes within range the alarm rings. Students took part in Expo 2020 Dubai with the project, explaining the science to visitors.',
+ role:['Designed the project for Grade 5 learners','Guided students through building the sensor circuit','Helped program the trigger distance and alarm','Prepared the team to present at Expo 2020'],
+ skills:['Electronics','Sensors','Coding','Marine science','Public presenting'],
+ steps:['Explore how sharks and dolphins sense','Build the sensor circuit','Program the alarm trigger','Present at Expo 2020'],
+ learn:['How sensors turn distance or movement into a signal','Cause and effect in code: if the shark is close, ring the alarm','Explaining science clearly to a real audience']},
+{id:'school-replica',k:'build',tag:'Physical build',title:'Replica of the school building',sub:'A laser-cut scale model of the school campus in birch plywood and MDF, made in the fab lab.',
+ meta:{Audience:'School showcase',Method:'Laser cutting',Materials:'Birch plywood, MDF'},
+ overview:'A scale replica of the school campus, cut on the fab lab laser cutter. The curved four-storey classroom wing is built floor by floor with every window cut out, a tall entrance pillar anchors one end, and bridges link it to the main block with its open courtyard.',
+ role:['Studied the building and worked out the scale','Drew each elevation and floor plate in 2D','Laser cut every part','Assembled the model floor by floor'],
+ skills:['2D CAD drawing','Laser cutting','Scale modelling','Assembly'],
+ steps:['Measure and photograph the building','Draw elevations and floors','Laser cut ply and MDF','Assemble floor by floor'],
+ learn:['Working to scale from a real building','How curved walls can be built from flat, cut parts','Planning many parts so they fit together cleanly']},
+{id:'printing-sim',k:'sim',tag:'Simulation',title:'3D printing learning journey',sub:'An interactive simulation that walks learners through how a 3D print is made, from first idea to finished part.',
+ meta:{Audience:'Students new to 3D printing',Format:'Learning simulation'},
+ overview:'A step-by-step learning journey that simulates the full 3D printing process. Learners design a part, slice it into layers, watch the printer build it layer by layer and check the result, so they understand each stage before touching a real machine.',
+ role:['Designed the learning journey and its stages','Built the simulation of each printing step','Wrote the explanations learners see along the way'],
+ skills:['Simulation design','Instructional design','3D printing','Learning experience'],
+ steps:['Design the part','Slice into layers','Print layer by layer','Test and improve'],
+ learn:['What slicing does and why layer height matters','How a printer builds a part one layer at a time','Spotting and fixing common print problems']},
+{id:'gaming-sims',k:'sim',tag:'Simulation',title:'Gaming simulations',sub:'Game-based simulations where students learn by playing through levels, challenges and instant feedback.',
+ meta:{Audience:'Students',Format:'Game-based learning'},
+ overview:'A set of gaming simulations that turn lessons into play. Students move through levels, solve challenges and get feedback straight away, so practice feels like a game while the learning goals stay in focus.',
+ role:['Designed the game mechanics and levels','Built the simulations','Matched each level to a learning goal'],
+ skills:['Game design','Simulation design','Level design','Learning design'],
+ steps:['Pick the learning goal','Design the game rules','Build and playtest levels','Refine from student feedback'],
+ learn:['Problem solving through repeated attempts','Learning from instant feedback','Staying motivated through levels and rewards']},
+{id:'engine-sim',k:'sim',tag:'Simulation',title:'Car engine learning journey',sub:'A simulation of a four-stroke engine that lets learners watch intake, compression, power and exhaust happen.',
+ meta:{Audience:'Students exploring engineering',Format:'Learning simulation'},
+ overview:'A learning journey through how a car engine works. Learners follow the piston, crankshaft and valves through the four strokes of the cycle, seeing what happens inside the cylinder at each moment and how it turns fuel into motion.',
+ role:['Designed the journey through the engine','Built the animated engine simulation','Wrote the explanation for each part and stroke'],
+ skills:['Simulation design','Mechanical engineering','Instructional design','Animation'],
+ steps:['Meet the engine parts','Intake and compression','Power and exhaust','Put the cycle together'],
+ learn:['The four strokes of an engine cycle','How up-and-down motion becomes rotation','How the parts of an engine work together']}
+];
+
+const S=(v,inner,bg)=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="${bg}"/>${inner}</svg>`;
+const A=(attr,vals,kt,dur,extra='')=>`<animate attributeName="${attr}" values="${vals}" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite" ${extra}/>`;
+const T=(type,vals,kt,dur,extra='')=>`<animateTransform attributeName="transform" type="${type}" values="${vals}" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite" ${extra}/>`;
+
+const scenes={
+'time-capsule':()=>S(0,`
+ <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3ea"/><stop offset="1" stop-color="#d9eef8"/></linearGradient>
+ <clipPath id="cc"><rect x="150" width="100" height="140">${A('y','175;60;60','0;.5;1','8s')}</rect></clipPath></defs>
+ <rect width="400" height="180" fill="url(#sk)"/><circle cx="330" cy="50" r="22" fill="#ffd866"/>
+ <g>${T('translate','0 0;0 0;0 78;0 78;0 0','0;.55;.8;.96;1','8s')}
+  <g clip-path="url(#cc)"><rect x="170" y="60" width="60" height="115" rx="30" fill="#3f78c9"/><rect x="170" y="60" width="22" height="115" rx="11" fill="#6c9ce0" opacity=".7"/>
+  <rect x="166" y="96" width="68" height="8" fill="#20437a"/><text x="200" y="140" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#fff">50</text></g>
+ </g>
+ <g opacity="1">${A('opacity','1;1;0;0','0;.5;.52;1','8s')}<g>${T('translate','0 115;0 0;0 0','0;.5;1','8s')}
+  <rect x="120" y="44" width="160" height="6" fill="#444"/><g>${T('translate','-25 0;25 0;-25 0','0;.5;1','0.8s')}<rect x="190" y="38" width="20" height="18" rx="3" fill="#2b2b2b"/><path d="M196 56h8l-4 7z" fill="#ff7a3c"/></g></g></g>
+ <rect y="180" width="400" height="70" fill="#8a5a33"/><rect y="180" width="400" height="9" fill="#5f9b2f"/>
+ <ellipse cx="200" cy="184" rx="48" ry="6" fill="#4a2f19"/>
+ <g fill="#6d4524">${[30,80,300,355,120].map((x,i)=>`<circle cx="${x}" cy="${206+i%3*12}" r="${3+i%2*2}"/>`).join('')}</g>`,'#d9eef8'),
+
+'dolphin-alarm':()=>{const d='M0 0C20-18 60-20 85-6L102-3L86 3C60 14 25 14 0 4L-18 15L-11 0L-18-15Z';return S(0,`
+ <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8fb8"/><stop offset="1" stop-color="#0a3555"/></linearGradient></defs>
+ <rect width="400" height="250" fill="url(#sea)"/>
+ <g fill="none" stroke="#bfefff" stroke-width="2">${[0,1,2].map(i=>`<circle cx="110" cy="140" r="10" opacity="0">${A('r','10;95','0;1','1.8s',`begin="${i*.6}s"`)}${A('opacity','.8;0','0;1','1.8s',`begin="${i*.6}s"`)}</circle>`).join('')}</g>
+ <g transform="translate(70 140)"><path d="${d}" fill="#8fb8cc"/><path d="M40-14L50-31L58-12Z" fill="#7aa3b8"/><circle cx="72" cy="-6" r="2.5" fill="#0a2233"/>${T('translate','70 140;70 132;70 140','0;.5;1','2s')}</g>
+ <g>${T('translate','0 0;-150 0;-150 0;0 0','0;.45;.75;1','6s')}<g transform="translate(530 150) scale(-1.5 1.5)"><path d="M0 0C25-16 70-18 95-5L110-2L95 4C70 14 25 14 0 5L-22 18L-14 0L-22-18Z" fill="#59656e"/><path d="M45-13L52-36L64-10Z" fill="#4a545c"/><circle cx="85" cy="-5" r="2" fill="#000"/><path d="M78 6l10 0" stroke="#fff" stroke-width="1.5"/></g></g>
+ <rect x="20" y="16" width="120" height="44" rx="10" fill="#0a2233" opacity=".85"/>
+ <circle cx="44" cy="38" r="12" fill="#3a1a1a"/><circle cx="44" cy="38" r="12" fill="#ff3b3b" opacity="0">${A('opacity','0;0;1;.2;1;.2;1;0;0','0;.33;.38;.48;.53;.63;.68;.78;1','6s')}</circle>
+ <circle cx="44" cy="38" r="26" fill="#ff3b3b" opacity="0">${A('opacity','0;0;.35;0;.35;0;.35;0;0','0;.33;.38;.48;.53;.63;.68;.78;1','6s')}</circle>
+ <text x="64" y="43" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#fff">ALARM<animate attributeName="fill" values="#6b7c88;#6b7c88;#ff6b6b;#ff6b6b;#6b7c88;#6b7c88" keyTimes="0;.33;.38;.78;.8;1" dur="6s" repeatCount="indefinite"/></text>
+ <rect x="20" y="222" width="360" height="8" rx="4" fill="#0a2233"/><rect x="20" y="222" height="8" rx="4" fill="#9fcb32">${A('width','330;120;120;330','0;.45;.75;1','6s')}${A('fill','#9fcb32;#ff3b3b;#ff3b3b;#9fcb32','0;.4;.78;1','6s')}</rect>
+ <text x="20" y="214" font-family="Archivo,sans-serif" font-size="12" fill="#cfefff">Shark distance</text>`,'#0a3555')},
+
+'school-replica':(pn='')=>`<div class="rep"><div class="kbw"><img src="replica.webp" alt="Laser-cut plywood and MDF replica of a school building on a fab lab table">${pn}</div><div class="scan"></div></div>`,
+
+'printing-sim':()=>{const W=[150,140,128,120,118,124,112,92],n=W.length,end=.8,dt=end/n;let pts=[],kt=[],L='';
+ W.forEach((w,i)=>{const x=200-w/2,y=196-i*11,t=i*dt;
+  L+=`<rect x="${x}" y="${y}" height="10" rx="2" fill="${i%2?'#ff9a4d':'#ff7a2a'}" width="0">${A('width',`0;0;${w};${w}`,`0;${(t).toFixed(3)};${(t+dt).toFixed(3)};1`,'9s')}</rect>`;
+  pts.push(`${x-200} ${y-196}`,`${x+w-200} ${y-196}`);kt.push(i?(t+.002).toFixed(3):'0',(t+dt).toFixed(3));});
+ pts.push('0 -150','0 -150');kt.push('.9','1');
+ return S(0,`<rect x="80" y="20" width="240" height="205" rx="12" fill="#2b2e34"/><rect x="92" y="32" width="216" height="182" rx="6" fill="#16181c"/>
+ <rect x="100" y="206" width="200" height="8" fill="#4a4f58"/>${L}
+ <g>${T('translate',pts.join(';'),kt.join(';'),'9s')}<g transform="translate(200 196)"><rect x="-150" y="-30" width="300" height="5" fill="#555c66"/><rect x="-14" y="-40" width="28" height="26" rx="4" fill="#d9dde3"/><path d="M-6-14h12l-6 9z" fill="#ff7a2a"/></g></g>
+ <g font-family="Archivo,sans-serif" font-size="12" font-weight="600">${['Design','Slice','Print','Test'].map((s,i)=>`<g transform="translate(${35+i*110} 240)"><text text-anchor="middle" fill="#8d96a3">${s}<animate attributeName="fill" values="#8d96a3;#9fcb32;#8d96a3;#8d96a3" keyTimes="0;${(i*.25+.001).toFixed(3)};${(i*.25+.25).toFixed(3)};1" dur="9s" repeatCount="indefinite" calcMode="discrete"/></text></g>`).join('')}</g>`,'#0f1114')},
+
+'gaming-sims':()=>S(0,`
+ <rect width="400" height="250" fill="#1d1b4a"/>
+ <g fill="#ffffff">${[[30,30],[90,60],[160,22],[250,48],[330,30],[370,70],[210,80]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="3">${A('opacity','1;.2;1','0;.5;1',`${1+x%3}s`)}</rect>`).join('')}</g>
+ <g>${T('translate','0 0;-200 0','0;1','10s')}<path d="M0 190L60 130L120 190L180 140L240 190L300 120L360 190L420 135L480 190L540 140L600 190Z" fill="#35307a"/></g>
+ <g>${T('translate','0 0;-40 0','0;1','0.8s')}${Array.from({length:12},(_,i)=>`<rect x="${i*40}" y="200" width="38" height="18" fill="#3fae4a"/><rect x="${i*40}" y="218" width="38" height="32" fill="#8a5a33"/><rect x="${i*40+6}" y="226" width="8" height="6" fill="#6d4524"/>`).join('')}</g>
+ <g>${T('translate','0 0;-480 0','0;1','4s')}${[420,470,520,640,690,800].map((x,i)=>`<g transform="translate(${x} ${i%3==2?120:150})"><ellipse rx="8" ry="9" fill="#ffd23f"><animate attributeName="rx" values="8;2;8" dur=".9s" repeatCount="indefinite"/></ellipse></g>`).join('')}<rect x="590" y="176" width="24" height="24" fill="#e2483d"/><rect x="594" y="180" width="16" height="4" fill="#fff" opacity=".5"/></g>
+ <g transform="translate(110 176)">${T('translate','110 176;110 176;110 116;110 176;110 176','0;.3;.55;.8;1','1.33s','calcMode="spline" keySplines="0 0 1 1;.2 .7 .4 1;.6 0 .8 .3;0 0 1 1"')}
+  <rect width="24" height="24" fill="#59c3ff"/><rect x="4" y="-8" width="16" height="10" fill="#ffcf9e"/><rect x="13" y="-5" width="4" height="4" fill="#111"/><rect x="0" y="-11" width="22" height="4" fill="#e2483d"/></g>
+ <g font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#fff"><text x="16" y="26">LEVEL 2</text><text x="384" y="26" text-anchor="end" fill="#ffd23f">★ ★ ☆</text></g>`,'#1d1b4a'),
+
+'engine-sim':()=>{const N=48,cx=200,cy=205,r=26,Lr=78;let py=[],x2=[],y2=[],kt=[];
+ for(let i=0;i<=N;i++){const a=i/N*4*Math.PI,s=r*Math.sin(a),c=r*Math.cos(a);const p=cy-(c+Math.sqrt(Lr*Lr-s*s));py.push(p.toFixed(1));x2.push((cx+s).toFixed(1));y2.push((cy-c).toFixed(1));kt.push((i/N).toFixed(4));}
+ const K=kt.join(';'),D='4s',ch=py.map(p=>(p-14-48).toFixed(1)).join(';'),pt=py.map(p=>(p-14).toFixed(1)).join(';');
+ return S(0,`<rect width="400" height="250" fill="#1b2026"/>
+ <rect x="150" y="34" width="100" height="160" rx="6" fill="#3a434e"/><rect x="162" y="46" width="76" height="150" fill="#12161b"/>
+ <rect x="162" y="48" width="76" height="0" fill="#4aa3ff">${A('height',ch,K,D)}${A('fill','#4aa3ff;#8fa4c9;#ff8a2a;#7c7f86;#7c7f86','0;.25;.5;.75;1',D,'calcMode="discrete"')}</rect>
+ <g>${T('translate','0 0;0 10;0 0;0 0','0;.12;.25;1',D)}<rect x="172" y="18" width="6" height="26" fill="#9aa6b4"/><rect x="164" y="42" width="22" height="5" fill="#9aa6b4"/></g>
+ <g>${T('translate','0 0;0 0;0 10;0 0','0;.75;.87;1',D)}<rect x="222" y="18" width="6" height="26" fill="#9aa6b4"/><rect x="214" y="42" width="22" height="5" fill="#9aa6b4"/></g>
+ <rect x="197" y="22" width="6" height="24" fill="#d9c27a"/><circle cx="200" cy="52" r="12" fill="#fff36b" opacity="0">${A('opacity','0;0;1;0;0','0;.49;.5;.58;1',D)}</circle>
+ <circle cx="${cx}" cy="${cy}" r="40" fill="#2c333c" stroke="#56606c" stroke-width="3"><animateTransform attributeName="transform" type="rotate" values="0 ${cx} ${cy};720 ${cx} ${cy}" dur="${D}" repeatCount="indefinite"/></circle>
+ <line x1="200" stroke="#c9d1db" stroke-width="9" stroke-linecap="round">${A('y1',py.join(';'),K,D)}${A('x2',x2.join(';'),K,D)}${A('y2',y2.join(';'),K,D)}</line>
+ <rect x="164" width="72" height="34" rx="4" fill="#b8c2cd">${A('y',pt,K,D)}</rect>
+ <circle r="6" fill="#ff7a2a">${A('cx',x2.join(';'),K,D)}${A('cy',y2.join(';'),K,D)}</circle><circle cx="${cx}" cy="${cy}" r="7" fill="#56606c"/>
+ <g font-family="Archivo,sans-serif" font-weight="800" font-size="15">${['1 Intake','2 Compression','3 Power','4 Exhaust'].map((s,i)=>`<text x="18" y="${70+i*30}" fill="#4d5866">${s}<animate attributeName="fill" values="#4d5866;${['#4aa3ff','#c3cde0','#ff8a2a','#b0b4bb'][i]};#4d5866;#4d5866" keyTimes="0;${(i*.25+.001).toFixed(3)};${(i*.25+.25).toFixed(3)};1" dur="${D}" repeatCount="indefinite" calcMode="discrete"/></text>`).join('')}</g>`,'#1b2026')}
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g=document.getElementById('pgrid');
+g.innerHTML=P.map((p,i)=>`<button class="pc" data-i="${i}" data-k="${p.k}" aria-label="Open ${esc(p.title)}"><div class="pth">${scenes[p.id]()}</div><div class="tx"><span class="ptag">${esc(p.tag)}</span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p><span class="go">Open project →</span></div></button>`).join('');
+document.querySelectorAll('.pf button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pf button').forEach(x=>x.setAttribute('aria-pressed',x===b));g.querySelectorAll('.pc').forEach(c=>c.hidden=b.dataset.k!=='all'&&c.dataset.k!==b.dataset.k)}));
+const pm=document.getElementById('pm'),big=document.getElementById('pbig'),bd=document.getElementById('pbd');let cur=-1,last=null;
+const pins=[[12,43,'Entrance pillar',''],[30,46,'Curved 4-floor classroom wing',''],[52,66,'Linking bridges',''],[68,39,'Upper block','l'],[80,71,'Open courtyard block','l']];
+const ul=(a,c='')=>`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function open(i){cur=(i+P.length)%P.length;const p=P[cur];
+ big.innerHTML=scenes[p.id](p.id==='school-replica'?pins.map(([x,y,l,c],j)=>`<div class="pin ${c}" style="left:${x}%;top:${y}%;animation-delay:${j*1.2}s"><i></i><span>${esc(l)}</span></div>`).join(''):'');
+ const m=Object.entries(p.meta).filter(([k,v])=>v);
+ bd.innerHTML=`<span class="ptag">${esc(p.tag)}</span><h3 id="pmt">${esc(p.title)}</h3><p class="sub">${esc(p.sub)}</p><div class="pmeta">${m.map(([k,v])=>`<div><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</div>
+ <div class="pcols"><div><h4>Overview</h4><p>${esc(p.overview)}</p><h4>How it came together</h4>${ul(p.steps,'psteps')}<h4>What learners took away</h4>${ul(p.learn)}</div><div><h4>My role</h4>${ul(p.role)}<h4>Skills and tools</h4>${ul(p.skills,'pchips')}</div></div>`;
+ if(!pm.classList.contains('open')){last=document.activeElement;pm.classList.add('open')}pm.scrollTop=0;document.getElementById('pmx').focus()}
+function close(){pm.classList.remove('open');big.innerHTML='';last&&last.focus()}
+g.addEventListener('click',e=>{const c=e.target.closest('.pc');if(c)open(+c.dataset.i)});
+document.getElementById('pmx').addEventListener('click',close);
+document.getElementById('pmp').addEventListener('click',()=>open(cur-1));
+document.getElementById('pmn').addEventListener('click',()=>open(cur+1));
+pm.addEventListener('click',e=>{if(e.target===pm)close()});
+addEventListener('keydown',e=>{if(!pm.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+window.openProject=id=>{const i=P.findIndex(p=>p.id===id);if(i>=0)open(i)};
+}
+</script>
+</body>
+</html>

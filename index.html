@@ -292,6 +292,7 @@ const LOW=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||8)<=4|
 let Q=LOW?.7:1,slowN=0,fN=0,fAcc=0,fCount=0;
 const canvas=document.getElementById('gl'),tip=document.getElementById('tip');
 let renderer;
+{const tc=document.createElement('canvas');if(!(tc.getContext('webgl2')||tc.getContext('webgl'))){R.fail('3D graphics are switched off in this browser. To see the 3D lab in Chrome, open Settings, then System, turn on "Use graphics acceleration when available" and relaunch, or open this page in Microsoft Edge');return}}
 let why='';canvas.addEventListener('webglcontextcreationerror',e=>{why=e.statusMessage||''},false);
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:!LOW&&devicePixelRatio<1.5,powerPreference:'default',failIfMajorPerformanceCaveat:false})}catch(e){R.fail('could not create 3D context '+why);throw e}
 let lost=false,losses=0,lostTimer=0;

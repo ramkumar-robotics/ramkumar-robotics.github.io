@@ -377,7 +377,7 @@ class SoftRenderer{
     ctx.transform((P[2]-P[0])/iw,(P[3]-P[1])/iw,(P[4]-P[0])/ih,(P[5]-P[1])/ih,P[0],P[1]);ctx.drawImage(img,0,0);ctx.restore()}
     else{const N=it.N,G=it.G,cw=iw/N,ch=ih/N,R=(N+1)*2;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=(j*(N+1)+i)*2,b=a+2,c2=a+R,d2=c2+2,mx=(G[a]+G[b]+G[c2]+G[d2])/4,my=(G[a+1]+G[b+1]+G[c2+1]+G[d2+1])/4,q=1.03;
      ctx.save();ctx.beginPath();ctx.moveTo(mx+(G[a]-mx)*q,my+(G[a+1]-my)*q);ctx.lineTo(mx+(G[b]-mx)*q,my+(G[b+1]-my)*q);ctx.lineTo(mx+(G[d2]-mx)*q,my+(G[d2+1]-my)*q);ctx.lineTo(mx+(G[c2]-mx)*q,my+(G[c2+1]-my)*q);ctx.closePath();ctx.clip();
-     ctx.transform((G[b]-G[a])/cw,(G[b+1]-G[a+1])/cw,(G[c2]-G[a])/ch,(G[c2+1]-G[a+1])/ch,G[a],G[a+1]);ctx.drawImage(img,i*cw,j*ch,cw,ch,0,0,cw,ch);ctx.restore()}}
+     ctx.transform((G[b]-G[a])/cw,(G[b+1]-G[a+1])/cw,(G[c2]-G[a])/ch,(G[c2+1]-G[a+1])/ch,G[a],G[a+1]);const m=3,s0=Math.max(0,i*cw-m),t0=Math.max(0,j*ch-m),s1=Math.min(iw,(i+1)*cw+m),t1=Math.min(ih,(j+1)*ch+m);ctx.drawImage(img,s0,t0,s1-s0,t1-t0,s0-i*cw,t0-j*ch,s1-s0,t1-t0);ctx.restore()}}
     if(it.col){ctx.globalCompositeOperation='multiply';ctx.fillStyle=it.col;ctx.beginPath();ctx.moveTo(P[0],P[1]);ctx.lineTo(P[2],P[3]);ctx.lineTo(P[6],P[7]);ctx.lineTo(P[4],P[5]);ctx.closePath();ctx.fill();ctx.globalCompositeOperation='source-over'}continue}
    let cx=0,cy=0;const n=P.length/2;for(let k=0;k<P.length;k+=2){cx+=P[k];cy+=P[k+1]}cx/=n;cy/=n;
    ctx.fillStyle=it.col;ctx.beginPath();for(let k=0;k<P.length;k+=2){let dx=P[k]-cx,dy=P[k+1]-cy;const l=Math.hypot(dx,dy)||1,s=(l+.6)/l;if(k)ctx.lineTo(cx+dx*s,cy+dy*s);else ctx.moveTo(cx+dx*s,cy+dy*s)}ctx.closePath();ctx.fill()}}

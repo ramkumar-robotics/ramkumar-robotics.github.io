@@ -228,7 +228,7 @@ window.RAM.blip=blip;
 
 /* navigation (3D module registers window.RAM.fly) */
 let sec='';
-function go(k){if(k&&!P[k])k='';sec=k;document.body.classList.toggle('insec',!!k);document.querySelectorAll('.top nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===k));panel.classList.remove('show');if(k){panel.className='p-'+k;panel.innerHTML=P[k]();panel.scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.add('show')));k==='lab'?blip(180,.5,'sawtooth'):blip(880,.07)}else blip(440,.07);window.RAM.fly&&window.RAM.fly(k);history.replaceState(null,'',k?'#'+k:location.pathname+location.search)}
+function go(k){if(k&&!P[k])k='';sec=k;document.body.classList.toggle('insec',!!k);document.querySelectorAll('.top nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===k));panel.classList.remove('show');if(k){panel.className='p-'+k;panel.innerHTML=P[k]();panel.scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.add('show')));k==='lab'?blip(180,.5,'sawtooth'):blip(880,.07)}else blip(440,.07);window.RAM.fly&&window.RAM.fly(k);try{history.replaceState(null,'',k?'#'+k:location.pathname+location.search)}catch(e){}}
 window.RAM.go=go;window.RAM.sec=()=>sec;
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 $('#back').addEventListener('click',()=>go(''));
